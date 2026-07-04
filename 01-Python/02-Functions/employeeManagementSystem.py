@@ -2,29 +2,30 @@ employees = [
     {
         "id": 121,
         "name": "Priyal",
-        "salary": 4000000,
+        "salary": 4000000.0,
         "designation": "Android AI Architect"
     },
     {
         "id": 122,
         "name": "Khushvi",
-        "salary": 3500000,
+        "salary": 3500000.0,
         "designation": "iOS AI Engineer"
     },
     {
         "id": 123,
         "name": "Rohit",
-        "salary": 5500000,
+        "salary": 5500000.0,
         "designation": "Product Engineer"
     }
 ]
 
 def add_employee():
-    new_employee = {}
-    new_employee["id"] = int(input("Enter Employee ID: "))
-    new_employee["name"] = input("Enter Employee Name: ")
-    new_employee["salary"] = float(input("Enter Employee Salary: "))
-    new_employee["designation"] = input("Enter Employee Designation: ")
+    new_employee = {
+    "id": int(input("Enter Employee ID: ")),
+    "name": input("Enter Employee Name: "),
+    "salary": float(input("Enter Salary: ")),
+    "designation": input("Enter Designation: ")
+    }
     
     employees.append(new_employee)
     print("\n New employee added successfully!")
@@ -35,7 +36,6 @@ def delete_employee():
             if employee["id"] == del_id:
                 employees.remove(employee)
                 print("Employee deleted successfully!")
-                view_employee()
                 return
     print("Employee not found.")
 
@@ -48,17 +48,31 @@ def view_employee():
         
     # Loop through and print every employee
     for employee in employees:
-        print(f"ID: {employee['id']}, Name: {employee['name']}, Salary: {employee['salary']}, Designation: {employee['designation']}")
+        print("-" * 40)
+        print(f"ID          : {employee['id']}")
+        print(f"Name        : {employee['name']}")
+        print(f"Salary      : {employee['salary']}")
+        print(f"Designation : {employee['designation']}")
    
 
 def search_employee():
-    search_id = int(input("Enter Employee ID to search: "))
-    for employee in employees:
-        if employee["id"] == search_id:
-            print(f"ID: {employee['id']}, Name: {employee['name']}, Salary: {employee['salary']}, Designation: {employee['designation']}")
+    try:
+        search_id = int(input("Enter Employee ID to search: "))
+        for employee in employees:
+         if employee["id"] == search_id:
+            print("-" * 40)
+            print(f"ID          : {employee['id']}")
+            print(f"Name        : {employee['name']}")
+            print(f"Salary      : {employee['salary']}")
+            print(f"Designation : {employee['designation']}")
             return
-    print("Employee not found.")
+        print("Employee not found.")
 
+    except ValueError:
+        print("Invalid input. Please enter a valid Employee ID.")
+        return
+
+    
 def main():
     while True:
         print("\n\n========== Employee Management System ==========")

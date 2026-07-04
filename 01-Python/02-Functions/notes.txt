@@ -1,0 +1,7 @@
+
+Hello Priyal
+Today I completed Day 3.
+Today I learned file handling.
+Today I learned try-except.
+Today I learned append mode.
+ Today I'm happy
