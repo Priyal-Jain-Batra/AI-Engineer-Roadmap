@@ -31,10 +31,12 @@ def sort_employees_by_name_from_json():
     for employee in sorted_users:
         print(employee['name'])
 
-def show_only_particular_gmail_users_from_json():
+def show_users_by_domain(domain):
     for employee in users:
-        if employee['email'].endswith('biz'):
-            print(employee['name'])
+        if employee["email"].endswith(domain):
+            print(employee["name"])
+            return
+    print("Employee not found of this domain.")
 
 def find_employee_from_city_name_from_json(city_name):
     for employee in users:
@@ -111,7 +113,7 @@ def main():
         print(" 6. Count Employees from Json File")
         print(" 7. Show Only User Names from Json File")
         print(" 8. Find Employee by Company Name")
-        print(" 9. Show Only Gmail Users from Json File")
+        print(" 9. Show Users by Email Domain from Json File")
         print(" 10. Find Employee by City Name")
         print(" 11. Sort Employees by Name")
         print(" 12. Print Website of Employees")
@@ -144,7 +146,11 @@ def main():
             except ValueError:
                 print("Please enter a valid company name.")
         elif choice == "9": 
-            show_only_particular_gmail_users_from_json()
+            try:
+                domain = input("Enter Domain:")
+                show_users_by_domain(domain)
+            except ValueError:
+                print("Please enter a valid domain")
         elif choice == "10":
             try:
                 city_name = input("Enter City: ")
