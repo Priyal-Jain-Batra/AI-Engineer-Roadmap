@@ -1,6 +1,7 @@
-class Greetings:
-    def welcome(name):
-     print(f"Welcome {name}")
+print("THIS IS MY GREETINGS FILE")
 
-    def bye(name):
-     print(f"Good Bye {name}")
+def welcome(name):
+    print("Welcome", name)
+
+def goodbye(name):
+    print("Bye", name)

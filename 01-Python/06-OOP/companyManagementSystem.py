@@ -4,13 +4,11 @@ class Person:
         self.age = age
 
     def display(self):
-        print("\nPerson Details:")
+        print("\nEmployee Details:")
         print("----------------")
         print(f"Name: {self.name}")
         print(f"Age: {self.age}")
 
-# person1 = Person("Priyal", 35)
-# person1.display()
 
 class Employee(Person):
     def __init__(self, name, age, employee_id, salary):
@@ -23,8 +21,6 @@ class Employee(Person):
         print(f"Employee ID: {self.employee_id}")
         print(f"Salary: {self.salary}")
 
-# employee1 = Employee("Priyal", 35, "121", 4000000)
-# employee1.display()
 
 class AndroidDeveloper(Employee):
     def __init__(self, name, age, employee_id, salary, programming_language):
@@ -35,8 +31,6 @@ class AndroidDeveloper(Employee):
         super().display()
         print(f"Language: {self.programming_language}")
 
-# developer1 = AndroidDeveloper("Priyal", 35, "121", 4000000, "Kotlin")
-# developer1.display()
 
 class AIEngineer(AndroidDeveloper):
     def __init__(self, name, age, employee_id, salary, programming_language, ai_specialization):
